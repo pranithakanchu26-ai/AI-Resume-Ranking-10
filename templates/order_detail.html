@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Order Confirmation{% endblock %}{% block content %}
+
+<div class="card" style="max-width:650px;margin:auto;text-align:center"><div style="font-size:42px">✓</div><h1>Order confirmed</h1><p class="muted">Demo order #{{ order['id'] }} has been created.</p><h2>{{ order['plan_name'] }}</h2><div class="price">{% if order['amount']==0 %}Free{% else %}₹{{ order['amount'] }}{% endif %}</div><span class="pill">{{ order['status'] }}</span><p class="muted small">Created {{ order['created_at'] }}</p><div class="actions" style="justify-content:center;margin-top:20px"><a class="btn" href="{{ url_for('dashboard') }}">Go to dashboard</a><a class="btn secondary" href="{{ url_for('orders') }}">View orders</a></div></div>
+
+{% endblock %}

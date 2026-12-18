@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Checkout{% endblock %}{% block content %}
+
+<div class="card" style="max-width:650px;margin:auto"><h1>Checkout</h1><p class="muted">Confirm your demo order. No payment details are required or collected.</p><div class="split"><div><h3>{{ plan.name }} plan</h3><p class="muted">{{ plan.description }}</p></div><div class="price">{% if plan.price==0 %}Free{% else %}₹{{ plan.price }}{% endif %}</div></div><div class="flash warning">Demo checkout only — this project does not process real payments.</div><form method="post"><button style="width:100%">Confirm demo order</button></form></div>
+
+{% endblock %}

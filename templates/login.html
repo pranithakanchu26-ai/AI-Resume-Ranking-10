@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Login{% endblock %}{% block content %}
+
+<div class="card form-card"><h1>Welcome back 👋</h1><p class="muted">Sign in to your hiring workspace.</p>
+<form method="post"><div class="field"><label>Email address</label><input type="email" name="email" required autocomplete="email"></div>
+<div class="field"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>
+<button style="width:100%">Sign in</button></form><div class="auth-foot">New to TalentRank? <a href="{{ url_for('register') }}">Create an account</a></div></div>
+{% endblock %}

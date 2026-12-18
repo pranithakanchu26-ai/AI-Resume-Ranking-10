@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+
+<section class="hero"><div class="split"><div><h1>Your hiring, made clearer.</h1><p>Rank incoming resumes against the skills that matter for your role.</p></div><a class="btn secondary" href="{{ url_for('upload_resume') }}">＋ Screen a resume</a></div></section>
+<div class="grid"><div class="card"><div class="muted">Candidates screened</div><div class="metric">{{ total }}</div></div><div class="card"><div class="muted">Average match score</div><div class="metric">{{ average }}%</div></div><div class="card"><div class="muted">Workspace</div><div class="metric" style="font-size:22px">Recruiter</div><div class="small muted">Signed in as {{ session.get('user_name') }}</div></div></div>
+<div class="split"><div><h2>Candidate pipeline</h2><p class="muted">Highest skill matches appear first.</p></div><input class="search" id="candidateSearch" placeholder="Search candidate or skill…" style="max-width:260px"></div>
+{% if candidates %}<div class="table-wrap"><table class="table" id="candidateTable"><thead><tr><th>Candidate</th><th>Email</th><th>Detected skills</th><th>Match</th><th></th></tr></thead><tbody>
+{% for c in candidates %}<tr><td><strong>{{ c['name'] or 'Candidate' }}</strong><div class="small muted">{{ c['filename'] }}</div></td><td>{{ c['email'] or '—' }}</td><td>{{ c['skills']|replace('[','')|replace(']','')|replace('"','')|truncate(70) }}</td><td class="score">{{ c['score'] }}%</td><td><a href="{{ url_for('candidate_detail',candidate_id=c['id']) }}">View →</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="card" style="text-align:center;padding:45px"><h3>Your pipeline is ready</h3><p class="muted">Upload a PDF, DOCX, or TXT resume to get your first match score.</p><a class="btn" href="{{ url_for('upload_resume') }}">Upload first resume</a></div>{% endif %}
+
+{% endblock %}
+{% block scripts %}<script>
+const search=document.getElementById('candidateSearch'); if(search){search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('#candidateTable tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')})}
+</script>{% endblock %}

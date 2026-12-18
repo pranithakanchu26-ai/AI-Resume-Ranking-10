@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Candidate{% endblock %}{% block content %}
+
+<div class="split"><div><a href="{{ url_for('dashboard') }}">← Back to candidates</a><h1>{{ c['name'] or 'Candidate profile' }}</h1><p class="muted">{{ c['filename'] }} · Added {{ c['created_at'][:10] }}</p></div><div class="card" style="text-align:center"><div class="muted">Skill match</div><div class="metric score">{{ c['score'] }}%</div></div></div>
+<div class="grid"><div class="card"><h3>Contact details</h3><p>{{ c['email'] or 'No email detected' }}</p><p>{{ c['phone'] or 'No phone detected' }}</p></div><div class="card"><h3>Matched target skills</h3>{% for s in matched %}<span class="pill">{{ s }}</span> {% else %}<p class="muted">No target skills matched.</p>{% endfor %}</div></div>
+<div class="card"><h3>Detected skills</h3>{% for s in skills %}<span class="pill">{{ s }}</span> {% else %}<p class="muted">No known skills detected.</p>{% endfor %}</div>
+<div class="card" style="margin-top:18px"><h3>Resume text preview</h3><pre style="white-space:pre-wrap;font:13px/1.6 inherit;color:#566176">{{ c['resume_text'][:5000] }}</pre></div>
+<form method="post" action="{{ url_for('delete_candidate',candidate_id=c['id']) }}" onsubmit="return confirm('Delete this candidate and uploaded resume?')"><button class="btn danger" style="margin-top:18px">Delete candidate</button></form>
+
+{% endblock %}

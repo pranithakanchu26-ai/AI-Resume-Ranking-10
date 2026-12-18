@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Screen Resume{% endblock %}{% block content %}
+
+<div class="card" style="max-width:760px;margin:auto"><h1>Screen a resume</h1><p class="muted">Upload a resume and enter the target skills or job requirements. The score is based on matched skills.</p>
+<form method="post" enctype="multipart/form-data" id="uploadForm">
+<div class="field"><label>Resume file</label><input type="file" name="resume" accept=".pdf,.docx,.txt" required id="resumeFile"><div class="small muted" id="fileHint">PDF, DOCX, or TXT · Maximum 10 MB</div></div>
+<div class="field"><label>Target skills / job requirements</label><textarea name="job_description" placeholder="Example: Python, SQL, AWS, communication, React"></textarea><div class="small muted">Separate skills with commas or new lines. If left blank, a small default skill set is used.</div></div>
+<button id="uploadBtn">Analyze resume →</button></form></div>
+
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('resumeFile').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileHint').textContent=f?`${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`:'PDF, DOCX, or TXT · Maximum 10 MB'});
+document.getElementById('uploadForm').addEventListener('submit',()=>{const b=document.getElementById('uploadBtn');b.disabled=true;b.textContent='Analyzing…'});
+</script>{% endblock %}
