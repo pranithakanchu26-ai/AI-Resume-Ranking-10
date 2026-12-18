@@ -1,6 +1,42 @@
-.venv/
+﻿# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
 .env
-resume_platform.db
-uploads/
+.env.*
+!.env.example
+
+# Flask
+instance/
+
+# Editors
+.vscode/
+
+# Temporary files
+*.log
+tempCodeRunnerFile.py
+
+# Python tools
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Credentials
+.pypirc
+
+# Local database files
+*.db
+*.sqlite3
