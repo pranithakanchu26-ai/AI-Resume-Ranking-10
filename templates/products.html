@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Plans{% endblock %}{% block content %}
+
+<div class="hero"><h1>Plans for your recruiting workflow</h1><p>Choose a workspace plan. These are demo subscription products; checkout does not collect payment.</p></div>
+<div class="grid">{% for p in plans %}<div class="card"><span class="pill">{{ 'POPULAR' if p.id=='growth' else 'WORKSPACE PLAN' }}</span><h2>{{ p.name }}</h2><div class="price">{% if p.price==0 %}Free{% else %}₹{{ p.price }}<span class="small muted"> / demo</span>{% endif %}</div><p class="muted">{{ p.description }}</p>{% for f in p.features %}<div class="feature">✓ {{ f }}</div>{% endfor %}<form method="post" action="{{ url_for('cart') }}"><input type="hidden" name="plan_id" value="{{ p.id }}"><button style="margin-top:14px;width:100%">Add to cart</button></form></div>{% endfor %}</div>
+
+{% endblock %}
