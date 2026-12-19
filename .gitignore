@@ -40,3 +40,5 @@ dist/
 # Local database files
 *.db
 *.sqlite3
+
+uploads/
